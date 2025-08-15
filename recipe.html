@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book</title>
+    <link rel="stylesheet" href="recipe.css">
+    <link 
+     href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <h1>🍽️ My Recipe Book</h1>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">Recipes</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search food...">
+            <button onclick="searchFood()">Search</button>
+        </div>
+    </header>
+
+    <!-- Main Recipe Section -->
+    <main>
+        <div class="recipe-container">
+
+            <!-- Chicken Roast -->
+            <section class="recipe-card" data-name="chicken">
+                <div class="text-content">
+                    <h2>🔥 Chicken Roast</h2>
+                    <p>Crispy and juicy roasted chicken.</p>
+                </div>
+                <div class="image-container">
+                    <img src="Sunday-roast-chicken2.jpg" alt="Chicken Roast">
+                </div>
+            </section>
+
+            <!-- Vegetable Curry -->
+            <section class="recipe-card" data-name="vegetable">
+                <div class="text-content">
+                    <h2>🥦 Vegetable Curry</h2>
+                    <p>Fresh vegetables cooked in curry sauce.</p>
+                </div>
+                <div class="image-container">
+                    <img src="images.jpg" alt="Vegetable Curry">
+                </div>
+            </section>
+
+            <!-- Mutton Curry -->
+            <section class="recipe-card" data-name="mutton">
+                <div class="text-content">
+                    <h2>🍖 Mutton Curry</h2>
+                    <p>Rich and spicy slow-cooked mutton.</p>
+                </div>
+                <div class="image-container">
+                    <img src="Mutton Curry.jpg" alt="Mutton Curry">
+                </div>
+            </section>
+
+            <!-- Rice -->
+            <section class="recipe-card" data-name="rice">
+                <div class="text-content">
+                    <h2>🍚 Rice</h2>
+                    <p>Steamed aromatic rice to pair with curries.</p>
+                </div>
+                <div class="image-container">
+                    <img src="Rice.jpg" alt="Rice">
+                </div>
+            </section>
+
+            <!-- Tea -->
+            <section class="recipe-card" data-name="tea">
+                <div class="text-content">
+                    <h2>☕ Tea</h2>
+                    <p>Refreshing and energizing hot tea.</p>
+                </div>
+                <div class="image-container">
+                    <img src="tea.webp" alt="Tea">
+                </div>
+            </section>
+
+            <!-- Coffee -->
+            <section class="recipe-card" data-name="coffee">
+                <div class="text-content">
+                    <h2>☕ Coffee</h2>
+                    <p>Rich and bold flavored coffee.</p>
+                </div>
+                <div class="image-container">
+                    <img src="coffee.webp" alt="Coffee">
+                </div>
+            </section>
+
+            <!-- Cold Drinks -->
+            <section class="recipe-card" data-name="cold-drink">
+                <div class="text-content">
+                    <h2>🥤 Cold Drinks</h2>
+                    <p>Chilled and refreshing soft drinks.</p>
+                </div>
+                <div class="image-container">
+                    <img src="cold-drinks.jpg" alt="Cold Drinks">
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Recipe Book | All rights reserved.</p>
+    </footer>
+
+    <script>
+        function searchFood() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let cards = document.querySelectorAll(".recipe-card");
+
+            cards.forEach(card => {
+                let foodName = card.getAttribute("data-name");
+                if (foodName.includes(input)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
